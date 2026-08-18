@@ -1,0 +1,42 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install dependencies
+      run: |
+        sudo apt update
+        sudo apt install -y cmake build-essential git
+    
+    - name: Clone Geode SDK
+      run: |
+        git clone https://github.com/geode-sdk/geode.git
+        cd geode
+        git submodule update --init --recursive
+        cd ..
+    
+    - name: Configure CMake
+      run: |
+        mkdir build
+        cd build
+        cmake .. -DCMAKE_BUILD_TYPE=Release
+    
+    - name: Build
+      run: |
+        cd build
+        make -j$(nproc)
+    
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: geode-mod
+        path: build/*.geode
