@@ -1,0 +1,18 @@
+{
+    "geode": "2.0.0",
+    "gd": {
+        "android": "2.206"
+    },
+    "id": "yourname.hide_cursor_android",
+    "name": "Hide Cursor for Android",
+    "version": "v1.0.0",
+    "developer": "YourName",
+    "description": "Hides cursor during gameplay",
+    "settings": {
+        "hide-cursor": {
+            "name": "Hide Cursor Mid-Level",
+            "type": "bool",
+            "default": true
+        }
+    }
+}
