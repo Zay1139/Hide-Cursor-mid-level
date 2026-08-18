@@ -1,0 +1,8 @@
+# Hide Cursor for Android
+
+Hides the mouse cursor during gameplay on Android devices.
+
+## Features
+- Automatically hides cursor when level starts
+- Shows cursor in menus and pause screen
+- Simple toggle in mod settings
